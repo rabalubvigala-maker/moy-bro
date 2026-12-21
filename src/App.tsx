@@ -134,6 +134,15 @@ export default function App() {
     updateCurrentDog((dog) => ({ ...dog, moments: [moment, ...dog.moments] }));
   };
 
+  const updateMoment = (id: string, values: { date: string; title: string; description: string; image: string }) => {
+    const parsedDate = new Date(`${values.date}T12:00:00`);
+    updateCurrentDog((dog) => ({ ...dog, moments: dog.moments.map((moment) => moment.id === id ? { ...moment, date: Number.isNaN(parsedDate.getTime()) ? values.date : formatDate(parsedDate), title: values.title, description: values.description, image: values.image } : moment) }));
+  };
+
+  const deleteMoment = (id: string) => {
+    updateCurrentDog((dog) => ({ ...dog, moments: dog.moments.filter((moment) => moment.id !== id) }));
+  };
+
   const toggleId = (ids: string[], id: string) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
   const toggleFavorite = (id: string) => updateCurrentDog((dog) => ({ ...dog, favoriteAdventureIds: toggleId(dog.favoriteAdventureIds, id) }));
   const toggleCompletedAdventure = (id: string) => updateCurrentDog((dog) => ({ ...dog, completedAdventureIds: toggleId(dog.completedAdventureIds, id) }));
@@ -152,7 +161,7 @@ export default function App() {
   const openEditDog = () => { setEditingDogId(activeDogId); setProfileModalOpen(true); };
   const changeDog = (id: string) => { setSelectedDogId(id); setSelectedPetId(null); setSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  const content = diaryDog ? <><AppHeader section="home" /><main className="px-5 pb-10 pt-3 sm:px-8 sm:pt-6"><DiaryView pet={diaryDog} onBack={() => setSelectedPetId(null)} /></main></> : section === 'home' ? <HomeScreen key={currentDog!.id} pet={currentDog!} moments={currentDog!.moments} onAddMoment={addMoment} onOpenDiary={() => setSelectedPetId(currentDog!.id)} onAddPet={openAddDog} /> : section === 'adventures' ? <AdventuresScreen key={currentDog!.id} adventures={ADVENTURES} favoriteIds={currentDog!.favoriteAdventureIds} completedIds={currentDog!.completedAdventureIds} onToggleFavorite={toggleFavorite} onToggleCompleted={toggleCompletedAdventure} completionPhotos={adventurePhotos} onSaveCompletionPhoto={(id, image) => setAdventurePhotos((current) => ({ ...current, [id]: image }))} onBack={goHome} /> : section === 'observe' ? <ObserveScreen key={currentDog!.id} pet={currentDog!} observations={currentDog!.observations} onSave={saveObservation} onDelete={deleteObservation} onBack={goHome} /> : <CareScreen tasks={careTasks} moments={careMoments} completedTaskIds={completedCareTaskIds} onAddTask={addCareTask} onCompleteTask={completeCareTask} onBack={goHome} />;
+  const content = diaryDog ? <><AppHeader section="home" /><main className="px-5 pb-10 pt-3 sm:px-8 sm:pt-6"><DiaryView pet={diaryDog} onBack={() => setSelectedPetId(null)} /></main></> : section === 'home' ? <HomeScreen key={currentDog!.id} pet={currentDog!} moments={currentDog!.moments} onAddMoment={addMoment} onUpdateMoment={updateMoment} onDeleteMoment={deleteMoment} onOpenDiary={() => setSelectedPetId(currentDog!.id)} onAddPet={openAddDog} /> : section === 'adventures' ? <AdventuresScreen key={currentDog!.id} adventures={ADVENTURES} favoriteIds={currentDog!.favoriteAdventureIds} completedIds={currentDog!.completedAdventureIds} onToggleFavorite={toggleFavorite} onToggleCompleted={toggleCompletedAdventure} completionPhotos={adventurePhotos} onSaveCompletionPhoto={(id, image) => setAdventurePhotos((current) => ({ ...current, [id]: image }))} onBack={goHome} /> : section === 'observe' ? <ObserveScreen key={currentDog!.id} pet={currentDog!} observations={currentDog!.observations} onSave={saveObservation} onDelete={deleteObservation} onBack={goHome} /> : <CareScreen tasks={careTasks} moments={careMoments} completedTaskIds={completedCareTaskIds} onAddTask={addCareTask} onCompleteTask={completeCareTask} onBack={goHome} />;
 
   return <div className="min-h-screen bg-paper-50 font-sans text-charcoal-700"><div className="mx-auto min-h-screen w-full max-w-5xl pb-20 sm:border-x sm:border-charcoal-700/10"><DogSwitcher dogs={dogs} selectedDogId={activeDogId} onSelect={changeDog} onAdd={openAddDog} onEdit={openEditDog} />{content}</div><BottomNav section={diaryDog ? 'home' : section} onChange={(nextSection) => { setSelectedPetId(null); setSection(nextSection); window.scrollTo({ top: 0, behavior: 'smooth' }); }} /><AddPetModal open={isProfileModalOpen} initialValues={editingDog ? { name: editingDog.name, breed: editingDog.breed, age: editingDog.age, tagline: editingDog.tagline, photo: editingDog.photo } : undefined} onAdd={saveDog} onClose={() => { setProfileModalOpen(false); setEditingDogId(null); }} /></div>;
 }

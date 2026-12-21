@@ -15,18 +15,23 @@ export default function HomeScreen({
   pet,
   moments,
   onAddMoment,
+  onUpdateMoment,
+  onDeleteMoment,
   onOpenDiary,
   onAddPet,
 }: {
   pet: Pet;
   moments: Moment[];
   onAddMoment: (values: MomentFormValues) => void;
+  onUpdateMoment: (id: string, values: MomentFormValues) => void;
+  onDeleteMoment: (id: string) => void;
   onOpenDiary: () => void;
   onAddPet: () => void;
 }) {
   const [addOpen, setAddOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [selectedMoment, setSelectedMoment] = useState<Moment | null>(null);
+  const [editingMoment, setEditingMoment] = useState<Moment | null>(null);
   const [showAll, setShowAll] = useState(false);
   const visibleMoments = showAll ? moments : moments.slice(0, 3);
 
@@ -62,8 +67,8 @@ export default function HomeScreen({
 
         <button onClick={() => setAddOpen(true)} className="mx-auto inline-flex items-center gap-2 rounded-full bg-olive-600 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper-50 transition-colors hover:bg-olive-500"><Plus className="h-4 w-4" />Добавить момент</button>
       </main>
-      <AddMomentModal open={addOpen} onClose={() => setAddOpen(false)} onAdd={(values) => { onAddMoment(values); setAddOpen(false); }} />
-      <MomentModal moment={selectedMoment} onClose={() => setSelectedMoment(null)} />
+      <AddMomentModal open={addOpen || Boolean(editingMoment)} moment={editingMoment} onClose={() => { setAddOpen(false); setEditingMoment(null); }} onAdd={(values) => { onAddMoment(values); setAddOpen(false); }} onUpdate={(id, values) => { onUpdateMoment(id, values); setEditingMoment(null); }} onDelete={(id) => { onDeleteMoment(id); setEditingMoment(null); setSelectedMoment(null); }} />
+      <MomentModal moment={selectedMoment} onClose={() => setSelectedMoment(null)} onEdit={(moment) => { setSelectedMoment(null); setEditingMoment(moment); }} onDelete={(id) => { setSelectedMoment(null); onDeleteMoment(id); }} />
       <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenDiary={() => { setSettingsOpen(false); onOpenDiary(); }} onAddPet={() => { setSettingsOpen(false); onAddPet(); }} />
     </>
   );
