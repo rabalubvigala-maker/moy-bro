@@ -4,7 +4,7 @@ import type { Section } from '@/data';
 const ITEMS: { id: Section; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Главная', icon: Home },
   { id: 'adventures', label: 'Приключения', icon: Compass },
-  { id: 'observe', label: 'Узнать бро', icon: Search },
+  { id: 'observe', label: 'Характер', icon: Search },
   { id: 'care', label: 'Забота', icon: Heart },
 ];
 

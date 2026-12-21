@@ -4,7 +4,7 @@ import type { Section } from '@/data';
 const TITLES: Record<Section, { title: string; subtitle: string }> = {
   home: { title: 'Мой бро', subtitle: 'Большая история дружбы.' },
   adventures: { title: 'Приключения', subtitle: 'Идеи для совместных открытий.' },
-  observe: { title: 'Узнать бро', subtitle: 'Замечать. Понимать. Быть рядом.' },
+  observe: { title: 'Характер', subtitle: 'Замечать. Понимать. Быть рядом.' },
   care: { title: 'Забота', subtitle: 'Маленькие дела, из которых складывается близость.' },
 };
 
