@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Camera } from 'lucide-react';
+import { Camera, TriangleAlert } from 'lucide-react';
 import ImageCropper from '@/components/ImageCropper';
+import { useImagePicker } from '@/hooks/useImagePicker';
 
 export interface DogProfileFormValues {
   name: string;
@@ -29,6 +30,7 @@ export default function DogProfileForm({
 }) {
   const [photo, setPhoto] = useState(initialValues?.photo ?? '');
   const [cropSource, setCropSource] = useState('');
+  const { error, pick } = useImagePicker();
 
   return (
     <>
@@ -69,8 +71,9 @@ export default function DogProfileForm({
 
         <label className="group relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden border border-dashed border-charcoal-400/50 bg-paper-100 text-center transition-colors hover:border-olive-600">
           {photo ? <img src={photo} alt="Фотография собаки" className="absolute inset-0 h-full w-full object-cover" /> : <><Camera className="h-6 w-6 text-olive-600" /><span className="text-sm text-charcoal-600">Добавить фотографию</span><span className="text-xs text-charcoal-400">Необязательно</span></>}
-          <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readImage(file, setCropSource); }} />
+          <input type="file" accept="image/*" className="sr-only" onChange={(event) => { pick(event.target.files?.[0]).then((result) => { if (result) setCropSource(result); event.target.value = ''; }); }} />
         </label>
+        {error && <p className="flex items-center gap-2 border border-red-700/20 bg-red-50 px-3 py-2 text-xs text-red-700"><TriangleAlert className="h-4 w-4 shrink-0" />{error}</p>}
 
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           {onCancel && <button type="button" onClick={onCancel} className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal-500 hover:text-charcoal-900">Отмена</button>}

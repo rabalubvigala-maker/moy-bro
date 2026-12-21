@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CalendarDays, ImagePlus, X } from 'lucide-react';
+import { CalendarDays, ImagePlus, TriangleAlert, X } from 'lucide-react';
 import ImageCropper from '@/components/ImageCropper';
+import { useImagePicker } from '@/hooks/useImagePicker';
 
 export interface MomentFormValues {
   date: string;
@@ -9,15 +10,10 @@ export interface MomentFormValues {
   image: string;
 }
 
-function readImage(file: File, onRead: (image: string) => void) {
-  const reader = new FileReader();
-  reader.onload = () => onRead(String(reader.result));
-  reader.readAsDataURL(file);
-}
-
 export default function AddMomentModal({ open, onAdd, onClose }: { open: boolean; onAdd: (values: MomentFormValues) => void; onClose: () => void }) {
   const [image, setImage] = useState('');
   const [cropSource, setCropSource] = useState('');
+  const { error, pick } = useImagePicker();
   if (!open) return null;
 
   const today = new Date().toISOString().slice(0, 10);
@@ -30,8 +26,9 @@ export default function AddMomentModal({ open, onAdd, onClose }: { open: boolean
           <form className="flex flex-col gap-5 px-6 py-6 sm:px-8 sm:py-8" onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); onAdd({ date: String(form.get('date') || today), title: String(form.get('title') || '').trim(), description: String(form.get('description') || '').trim(), image: image || 'https://images.pexels.com/photos/247522/pexels-photo-247522.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' }); setImage(''); }}>
             <label className="group relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden border border-dashed border-charcoal-400/50 bg-paper-100 text-center transition-colors hover:border-olive-500">
               {image ? <img src={image} alt="Предпросмотр момента" className="absolute inset-0 h-full w-full object-cover" /> : <><ImagePlus className="h-6 w-6 text-olive-600" /><span className="text-sm text-charcoal-600">Выбрать фотографию</span><span className="text-xs text-charcoal-400">Можно добавить позже</span></>}
-              <input type="file" accept="image/*" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) readImage(file, setCropSource); }} />
+              <input type="file" accept="image/*" className="sr-only" onChange={(event) => { pick(event.target.files?.[0]).then((result) => { if (result) setCropSource(result); event.target.value = ''; }); }} />
             </label>
+            {error && <p className="flex items-center gap-2 border border-red-700/20 bg-red-50 px-3 py-2 text-xs text-red-700"><TriangleAlert className="h-4 w-4 shrink-0" />{error}</p>}
             <div><label htmlFor="moment-date" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Дата</label><div className="relative"><CalendarDays className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-charcoal-400" /><input id="moment-date" name="date" type="date" defaultValue={today} className="w-full rounded-none border border-charcoal-400/30 bg-white px-10 py-3 text-sm text-charcoal-900 outline-none focus:border-olive-600" /></div></div>
             <div><label htmlFor="moment-title" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Название</label><input id="moment-title" name="title" required placeholder="Например, прогулка после дождя" className="w-full rounded-none border border-charcoal-400/30 bg-white px-4 py-3 text-sm text-charcoal-900 outline-none placeholder:text-charcoal-400/60 focus:border-olive-600" /></div>
             <div><label htmlFor="moment-description" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Немного об этом</label><textarea id="moment-description" name="description" rows={3} placeholder="Что хочется запомнить?" className="w-full resize-none rounded-none border border-charcoal-400/30 bg-white px-4 py-3 text-sm text-charcoal-900 outline-none placeholder:text-charcoal-400/60 focus:border-olive-600" /></div>
