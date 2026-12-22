@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Bird, Cat, Dog, Fish, Heart, PawPrint, Rabbit, Sparkles, Smile } from 'lucide-react';
+import { Bird, Cat, Circle, Dog, Fish, Flower, Heart, Leaf, PawPrint, Rabbit, Sparkles, Smile, Star, Sun, Triangle } from 'lucide-react';
 
 export type Mood = 'Радость' | 'Открытие' | 'Нежность' | 'Удивление';
 export type Section = 'home' | 'adventures' | 'observe' | 'care';
@@ -52,6 +52,18 @@ export interface Observation {
   comment: string;
   image?: string;
   symbol?: string;
+}
+
+export const OBSERVATION_SYMBOLS: LucideIcon[] = [PawPrint, Sparkles, Flower, Leaf, Star, Circle, Triangle, Sun];
+
+export function observationSymbol(symbol: string | undefined): LucideIcon {
+  const index = Number(symbol);
+  return Number.isInteger(index) && index >= 0 && index < OBSERVATION_SYMBOLS.length ? OBSERVATION_SYMBOLS[index] : PawPrint;
+}
+
+export function pickObservationSymbol(previousId?: string): string {
+  const candidates = OBSERVATION_SYMBOLS.map((_, index) => String(index)).filter((id) => id !== previousId);
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 export interface CareTask {
