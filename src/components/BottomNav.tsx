@@ -1,11 +1,10 @@
-import { Compass, Heart, Home, Search } from 'lucide-react';
+import { Compass, Home, Search } from 'lucide-react';
 import type { Section } from '@/data';
 
 const ITEMS: { id: Section; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Главная', icon: Home },
   { id: 'adventures', label: 'Приключения', icon: Compass },
   { id: 'observe', label: 'Характер', icon: Search },
-  { id: 'care', label: 'Забота', icon: Heart },
 ];
 
 export default function BottomNav({ section, onChange }: { section: Section; onChange: (section: Section) => void }) {

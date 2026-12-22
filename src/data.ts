@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Bird, Cat, Circle, Dog, Fish, Flower, Heart, Leaf, PawPrint, Rabbit, Sparkles, Smile, Star, Sun, Triangle } from 'lucide-react';
 
 export type Mood = 'Радость' | 'Открытие' | 'Нежность' | 'Удивление';
-export type Section = 'home' | 'adventures' | 'observe' | 'care';
+export type Section = 'home' | 'adventures' | 'observe';
 
 export interface DiaryEntry {
   id: string;
