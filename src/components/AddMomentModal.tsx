@@ -11,8 +11,6 @@ export interface MomentFormValues {
   image: string;
 }
 
-const FALLBACK_IMAGE = 'https://images.pexels.com/photos/247522/pexels-photo-247522.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-
 const MONTHS_GENITIVE = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
 function toInputDate(value: string | undefined, fallback: string): string {
@@ -70,8 +68,8 @@ export default function AddMomentModal({
         <div className="max-h-[94vh] w-full max-w-lg overflow-y-auto bg-paper-50" onClick={(event) => event.stopPropagation()}>
           <div className="flex items-start justify-between border-b border-charcoal-700/10 px-6 py-5 sm:px-8">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-tobacco-500">{editing ? 'Страница истории' : 'Новая страница'}</p>
-              <h2 className="mt-1 font-serif text-3xl text-charcoal-900">{editing ? 'Редактировать момент' : 'Добавить момент'}</h2>
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-tobacco-500">{editing ? 'Страница истории' : 'Новый эпизод'}</p>
+              <h2 className="mt-1 font-serif text-3xl text-charcoal-900">{editing ? 'Редактировать эпизод' : 'Добавить эпизод'}</h2>
             </div>
             <div className="flex items-center gap-2">
               {editing && moment && (
@@ -98,7 +96,7 @@ export default function AddMomentModal({
                 date: String(form.get('date') || today),
                 title: String(form.get('title') || '').trim(),
                 description: String(form.get('description') || '').trim(),
-                image: image || FALLBACK_IMAGE,
+                image: image,
               };
               if (moment) onUpdate(moment.id, values);
               else onAdd(values);
@@ -107,14 +105,14 @@ export default function AddMomentModal({
             }}
           >
             <label className="group relative flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden border border-dashed border-charcoal-400/50 bg-paper-100 text-center transition-colors hover:border-olive-500">
-              {image ? <img src={image} alt="Предпросмотр момента" className="absolute inset-0 h-full w-full object-cover" /> : <><ImagePlus className="h-6 w-6 text-olive-600" /><span className="text-sm text-charcoal-600">Выбрать фотографию</span><span className="text-xs text-charcoal-400">Можно добавить позже</span></>}
+              {image ? <img src={image} alt="Предпросмотр эпизода" className="absolute inset-0 h-full w-full object-cover" /> : <><ImagePlus className="h-6 w-6 text-olive-600" /><span className="text-sm text-charcoal-600">Выбрать фотографию</span><span className="text-xs text-charcoal-400">Необязательно</span></>}
               <input type="file" accept="image/*" className="sr-only" onChange={(event) => { pick(event.target.files?.[0]).then((result) => { if (result) setCropSource(result); event.target.value = ''; }); }} />
             </label>
             {error && <p className="flex items-center gap-2 border border-red-700/20 bg-red-50 px-3 py-2 text-xs text-red-700"><TriangleAlert className="h-4 w-4 shrink-0" />{error}</p>}
             <div><label htmlFor="moment-date" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Дата</label><div className="relative"><CalendarDays className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-charcoal-400" /><input id="moment-date" name="date" type="date" defaultValue={toInputDate(moment?.date, today)} className="w-full rounded-none border border-charcoal-400/30 bg-white px-10 py-3 text-sm text-charcoal-900 outline-none focus:border-olive-600" /></div></div>
             <div><label htmlFor="moment-title" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Название</label><input id="moment-title" name="title" required defaultValue={moment?.title} placeholder="Например, прогулка после дождя" className="w-full rounded-none border border-charcoal-400/30 bg-white px-4 py-3 text-sm text-charcoal-900 outline-none placeholder:text-charcoal-400/60 focus:border-olive-600" /></div>
             <div><label htmlFor="moment-description" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-charcoal-500">Немного об этом</label><textarea id="moment-description" name="description" rows={3} defaultValue={moment?.description} placeholder="Что хочется запомнить?" className="w-full resize-none rounded-none border border-charcoal-400/30 bg-white px-4 py-3 text-sm text-charcoal-900 outline-none placeholder:text-charcoal-400/60 focus:border-olive-600" /></div>
-            <button type="submit" className="bg-charcoal-900 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-paper-50 hover:bg-olive-600">{editing ? 'Сохранить изменения' : 'Сохранить момент'}</button>
+            <button type="submit" className="bg-charcoal-900 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-paper-50 hover:bg-olive-600">{editing ? 'Сохранить изменения' : 'Сохранить эпизод'}</button>
           </form>
         </div>
       </div>

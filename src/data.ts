@@ -35,7 +35,8 @@ export interface Moment {
   date: string;
   title: string;
   description: string;
-  image: string;
+  image?: string;
+  isExample?: boolean;
 }
 
 export interface Adventure {

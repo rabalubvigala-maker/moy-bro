@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight, PawPrint, Plus } from 'lucide-react';
 import { HUSKY_PHOTO } from '@/data';
 import type { Moment, Pet } from '@/data';
 import AddMomentModal, { type MomentFormValues } from '@/components/AddMomentModal';
@@ -57,10 +57,10 @@ export default function HomeScreen({
               {showAll ? 'Свернуть' : 'Смотреть всё'} <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
-          {moments.length === 0 ? <div className="border border-dashed border-charcoal-400/50 bg-paper-100 px-5 py-8 text-center text-sm text-charcoal-500">Первая страница истории пока ждёт своего момента.</div> : <div className="grid grid-cols-3 gap-2 sm:gap-4">{visibleMoments.map((moment) => <button key={moment.id} onClick={() => setSelectedMoment(moment)} className="group text-left"><img src={moment.image} alt={moment.title} className="aspect-square w-full object-cover transition-opacity group-hover:opacity-75" /><span className="mt-2 block text-[11px] font-semibold leading-tight text-charcoal-700 sm:text-sm">{moment.title}</span><span className="mt-1 block text-[10px] text-charcoal-400">{moment.date}</span></button>)}</div>}
+          {moments.length === 0 ? <div className="border border-dashed border-charcoal-400/50 bg-paper-100 px-5 py-8 text-center text-sm text-charcoal-500">Первая страница истории пока ждёт своего эпизода.</div> : <div className="grid grid-cols-3 gap-2 sm:gap-4">{visibleMoments.map((moment) => <button key={moment.id} onClick={() => setSelectedMoment(moment)} className="group relative text-left">{moment.isExample && <span className="absolute left-1.5 top-1.5 z-10 bg-charcoal-900/85 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.14em] text-paper-50">Пример</span>}{moment.image ? <img src={moment.image} alt={moment.title} className="aspect-square w-full object-cover transition-opacity group-hover:opacity-75" /> : <span className="flex aspect-square w-full items-center justify-center bg-paper-200 transition-opacity group-hover:opacity-75"><PawPrint className="h-8 w-8 text-charcoal-400" strokeWidth={1.2} /></span>}<span className="mt-2 block text-[11px] font-semibold leading-tight text-charcoal-700 sm:text-sm">{moment.title}</span><span className="mt-1 block text-[10px] text-charcoal-400">{moment.date}</span></button>)}</div>}
         </section>
 
-        <button onClick={() => setAddOpen(true)} className="mx-auto inline-flex items-center gap-2 rounded-full bg-olive-600 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper-50 transition-colors hover:bg-olive-500"><Plus className="h-4 w-4" />Добавить момент</button>
+        <button onClick={() => setAddOpen(true)} className="mx-auto inline-flex items-center gap-2 rounded-full bg-olive-600 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper-50 transition-colors hover:bg-olive-500"><Plus className="h-4 w-4" />Добавить эпизод</button>
       </main>
       <AddMomentModal open={addOpen || Boolean(editingMoment)} moment={editingMoment} onClose={() => { setAddOpen(false); setEditingMoment(null); }} onAdd={(values) => { onAddMoment(values); setAddOpen(false); }} onUpdate={(id, values) => { onUpdateMoment(id, values); setEditingMoment(null); }} onDelete={(id) => { onDeleteMoment(id); setEditingMoment(null); setSelectedMoment(null); }} />
       <MomentModal moment={selectedMoment} onClose={() => setSelectedMoment(null)} onEdit={(moment) => { setSelectedMoment(null); setEditingMoment(moment); }} onDelete={(id) => { setSelectedMoment(null); onDeleteMoment(id); }} />

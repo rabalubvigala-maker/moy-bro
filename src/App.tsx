@@ -8,14 +8,34 @@ import HomeScreen from '@/components/HomeScreen';
 import ObserveScreen from '@/components/ObserveScreen';
 import OnboardingScreen from '@/components/OnboardingScreen';
 import type { DogProfileFormValues } from '@/components/DogProfileForm';
-import { ADVENTURES, HUSKY_PHOTO } from '@/data';
+import { ADVENTURES } from '@/data';
 import type { DogProfile, Moment, Observation, Pet, Section } from '@/data';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 
-const INITIAL_MOMENTS: Moment[] = [
-  { id: 'moment-1', date: '14 декабря 2026', title: 'На прогулке', description: 'Разбудил меня холодным носом и повёл встречать первый снег.', image: 'https://images.pexels.com/photos/3225479/pexels-photo-3225479.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 'moment-2', date: '9 декабря 2026', title: 'Семейный лист', description: 'Нашёл свой любимый мячик за диваном и был очень доволен находке.', image: HUSKY_PHOTO },
-  { id: 'moment-3', date: '1 декабря 2026', title: 'Закат у реки', description: 'Гонки с голубями на площади. Улыбался весь квартал.', image: 'https://images.pexels.com/photos/2762180/pexels-photo-2762180.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+const EXAMPLE_EPISODES: Moment[] = [
+  {
+    id: 'example-1',
+    date: '1 декабря 2026',
+    title: 'Зачем здесь всё это',
+    description: 'Собирайте здесь свою историю!\n\nДобавляйте как можно больше эпизодов вашей совместной жизни: трогательных, смешных, нелепых, идиотских и совершенно обычных.\n\nВсё, что хочется запомнить. Всё, к чему однажды захочется вернуться и пересмотреть.\n\nНеобязательно ждать особенного случая. Иногда самые замечательные истории начинаются с какой-нибудь собачьей глупости.\n\nВедь именно из таких эпизодов и складывается ваша большая история дружбы',
+    isExample: true,
+  },
+  {
+    id: 'example-2',
+    date: '2 декабря 2026',
+    title: 'Съел тапок. Ну, почти.',
+    description: 'Вышла на минутку, а он решил, что старый тапок давно нуждается в обновлении.\n\nКонечно, я была не в восторге. Но теперь у нас есть ещё один эпизод в общей истории. И, кажется, этот тапок я запомню надолго.',
+    image: 'https://images.pexels.com/photos/27966919/pexels-photo-27966919.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    isExample: true,
+  },
+  {
+    id: 'example-3',
+    date: '3 декабря 2026',
+    title: 'Обиделся на меня за то, что не дала ему нассать на ковёр',
+    description: 'Вот так выглядит собак, который больше не желает иметь со мной ничего общего.\n\nЛежит, отвернулся, переживает предательство. А я, между прочим, просто пыталась сохранить ковёр.',
+    image: 'https://images.pexels.com/photos/4453083/pexels-photo-4453083.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    isExample: true,
+  },
 ];
 
 const INITIAL_OBSERVATIONS: Observation[] = [
@@ -50,7 +70,7 @@ function getInitialDogs(): DogProfile[] {
   const legacyPets = readStored<Pet[]>('mybro-pets');
   if (!legacyPets?.length) return [];
 
-  const legacyMoments = readStored<Moment[]>('mybro-moments') ?? INITIAL_MOMENTS;
+  const legacyMoments = readStored<Moment[]>('mybro-moments') ?? EXAMPLE_EPISODES;
   const legacyFavorites = readStored<string[]>('mybro-favorite-adventures') ?? [];
   const legacyCompleted = readStored<string[]>('mybro-completed-adventures') ?? [];
   const legacyObservations = readStored<Observation[]>('mybro-observations') ?? INITIAL_OBSERVATIONS;
@@ -89,7 +109,7 @@ export default function App() {
       photo: values.photo,
       tagline: values.tagline,
       entries: [],
-      moments: [],
+      moments: EXAMPLE_EPISODES.map((episode) => ({ ...episode })),
       favoriteAdventureIds: [],
       completedAdventureIds: [],
       observations: [],
