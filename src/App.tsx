@@ -146,7 +146,7 @@ export default function App() {
   const toggleId = (ids: string[], id: string) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
   const toggleFavorite = (id: string) => updateCurrentDog((dog) => ({ ...dog, favoriteAdventureIds: toggleId(dog.favoriteAdventureIds, id) }));
   const toggleCompletedAdventure = (id: string) => updateCurrentDog((dog) => ({ ...dog, completedAdventureIds: toggleId(dog.completedAdventureIds, id) }));
-  const saveObservation = (observation: Observation) => updateCurrentDog((dog) => ({ ...dog, observations: dog.observations.some((item) => item.id === observation.id) ? dog.observations.map((item) => item.id === observation.id ? observation : item) : [...dog.observations, observation] }));
+  const saveObservation = (observation: Observation) => updateCurrentDog((dog) => ({ ...dog, observations: dog.observations.some((item) => item.id === observation.id) ? dog.observations.map((item) => item.id === observation.id ? observation : item) : [observation, ...dog.observations] }));
   const deleteObservation = (id: string) => updateCurrentDog((dog) => ({ ...dog, observations: dog.observations.filter((item) => item.id !== id) }));
   const addCareTask = (task: CareTask) => setCareTasks((current) => [...current, task]);
   const completeCareTask = (task: CareTask) => {

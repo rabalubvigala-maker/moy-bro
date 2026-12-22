@@ -51,6 +51,7 @@ export interface Observation {
   text: string;
   comment: string;
   image?: string;
+  symbol?: string;
 }
 
 export interface CareTask {
